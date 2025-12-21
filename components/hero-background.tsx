@@ -3,151 +3,80 @@
 import { motion } from "framer-motion"
 
 export default function HeroBackground() {
-  // The logo image is used as a mask, so effects only appear INSIDE the logo shape
-  const logoUrl = "/images/sinapstek-20logo.png"
-
   return (
-    <div className="absolute inset-0 z-0 overflow-hidden">
-      {/* Deep navy gradient background */}
-      <div className="absolute inset-0 bg-gradient-to-br from-[#0A0F1C] via-[#0D1425] to-[#0F172A]" />
+    <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+      {/* 
+        Container for centering 
+        Matches previous positioning: centered vertically, aligned to the right side 
+        Reduced widths: 
+        - md: 500px (was 600px)
+        - lg: 600px (was 700px)
+        Position adjusted: top-[55%] to push it slightly down from navbar
+      */}
+      <div className="absolute right-[5%] top-[55%] -translate-y-1/2 w-[400px] max-w-[90%] md:w-[500px] lg:w-[600px]">
+        {/* Drop shadow effect from original index.html */}
+        <div style={{ filter: "drop-shadow(0 0 15px rgba(0, 210, 255, 0.2))" }}>
+          <svg
+            viewBox="0 0 1379 1755"
+            xmlns="http://www.w3.org/2000/svg"
+            className="w-full h-auto block"
+          >
+            <defs>
+              {/* Energy Gradient Definition */}
+              <linearGradient id="energyGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="#00d2ff" stopOpacity="0" />
+                <stop offset="30%" stopColor="#00d2ff" stopOpacity="0.3" />
+                <stop offset="50%" stopColor="#ffffff" stopOpacity="1" />
+                <stop offset="70%" stopColor="#00d2ff" stopOpacity="0.3" />
+                <stop offset="100%" stopColor="#00d2ff" stopOpacity="0" />
+              </linearGradient>
 
-      {/* Radial glow effect */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(91,141,239,0.1)_0%,transparent_60%)]" />
+              {/* Logo Mask Definition */}
+              <mask id="logoMask">
+                <g fill="white">
+                  <path d="M669.554,475.671c-84.925,9.712 -146.858,85.408 -143.296,174.946c3.492,88.725 72.196,153.633 168.562,159.404c30.113,1.683 60.892,0.046 90.058,6.125c108.004,22.583 189.175,86.896 231.875,185.404c44.788,103.325 30.587,202.833 -48.067,294.404c-61.104,71.15 -130.071,110.904 -222.188,126.6c-92.571,15.796 -149.404,105.542 -134.225,189.421c14.483,80.363 97.317,146.096 179.629,142.725c86.35,-3.442 153.417,-76.492 157.192,-171.271c8.338,-208.462 81.05,-295.425 286.333,-342.333c92.808,-21.254 150.587,-96.392 142.583,-185.496c-7.833,-87.179 -80.767,-153.129 -177.138,-150.254c-85.875,2.608 -157.925,-22.442 -223.779,-85.021c-68.946,-46.237 -102.592,-116.862 -116.275,-204.292c-14.079,-89.908 -81.246,-141.821 -166.279,-141.817c-8.171,0 -16.521,0.483 -24.987,1.454Z" />
+                  <path d="M586.841,0.117c-86.375,3.592 -153.392,76.529 -157.146,171.337c-8.404,208.437 -81.125,295.425 -286.354,342.304c-92.808,21.221 -150.587,96.433 -142.608,185.546c7.813,87.179 80.812,153.129 177.137,150.254c85.846,-2.612 157.95,22.421 223.804,84.996c68.917,46.263 102.592,116.892 116.275,204.308c15.429,98.6 94.562,151.442 191.217,140.329c84.925,-9.737 146.929,-85.379 143.346,-174.908c-3.492,-88.771 -72.246,-153.629 -168.567,-159.421c-30.062,-1.804 -60.887,-0.025 -90.004,-6.058c-108.054,-22.629 -189.25,-86.942 -231.975,-185.404c-44.787,-103.433 -30.583,-202.854 48.067,-294.546c61.129,-71.042 130.092,-110.833 222.217,-126.533c92.546,-15.729 149.396,-105.525 134.267,-189.438c-14.154,-78.392 -93.383,-142.887 -173.717,-142.883c-1.983,-0 -3.975,0.037 -5.958,0.117Z" />
+                </g>
+              </mask>
+            </defs>
 
-      {/* Main Masked Logo Container - centered right - reduced size for better fit */}
-      <div className="absolute right-[5%] top-1/2 -translate-y-1/2 w-[450px] h-[540px] md:w-[550px] md:h-[660px] lg:w-[650px] lg:h-[780px]">
-        {/* Layer 0: Very subtle outline of logo for context */}
-        <div
-          className="absolute inset-0 opacity-[0.05]"
-          style={{
-            backgroundImage: `url(${logoUrl})`,
-            backgroundSize: "contain",
-            backgroundPosition: "center",
-            backgroundRepeat: "no-repeat",
-          }}
-        />
+            {/* Base Path (Dark Base) */}
+            <g
+              className="base-path"
+              style={{
+                fill: "#0f172a",
+                stroke: "#1e293b",
+                strokeWidth: "2px",
+              }}
+            >
+              <path d="M669.554,475.671c-84.925,9.712 -146.858,85.408 -143.296,174.946c3.492,88.725 72.196,153.633 168.562,159.404c30.113,1.683 60.892,0.046 90.058,6.125c108.004,22.583 189.175,86.896 231.875,185.404c44.788,103.325 30.587,202.833 -48.067,294.404c-61.104,71.15 -130.071,110.904 -222.188,126.6c-92.571,15.796 -149.404,105.542 -134.225,189.421c14.483,80.363 97.317,146.096 179.629,142.725c86.35,-3.442 153.417,-76.492 157.192,-171.271c8.338,-208.462 81.05,-295.425 286.333,-342.333c92.808,-21.254 150.587,-96.392 142.583,-185.496c-7.833,-87.179 -80.767,-153.129 -177.138,-150.254c-85.875,2.608 -157.925,-22.442 -223.779,-85.021c-68.946,-46.237 -102.592,-116.862 -116.275,-204.292c-14.079,-89.908 -81.246,-141.821 -166.279,-141.817c-8.171,0 -16.521,0.483 -24.987,1.454Z" />
+              <path d="M586.841,0.117c-86.375,3.592 -153.392,76.529 -157.146,171.337c-8.404,208.437 -81.125,295.425 -286.354,342.304c-92.808,21.221 -150.587,96.433 -142.608,185.546c7.813,87.179 80.812,153.129 177.137,150.254c85.846,-2.612 157.95,22.421 223.804,84.996c68.917,46.263 102.592,116.892 116.275,204.308c15.429,98.6 94.562,151.442 191.217,140.329c84.925,-9.737 146.929,-85.379 143.346,-174.908c-3.492,-88.771 -72.246,-153.629 -168.567,-159.421c-30.062,-1.804 -60.887,-0.025 -90.004,-6.058c-108.054,-22.629 -189.25,-86.942 -231.975,-185.404c-44.787,-103.433 -30.583,-202.854 48.067,-294.546c61.129,-71.042 130.092,-110.833 222.217,-126.533c92.546,-15.729 149.396,-105.525 134.267,-189.438c-14.154,-78.392 -93.383,-142.887 -173.717,-142.883c-1.983,-0 -3.975,0.037 -5.958,0.117Z" />
+            </g>
 
-        {/* Masked Container - everything inside uses logo as mask */}
-        <div
-          className="absolute inset-0"
-          style={{
-            maskImage: `url(${logoUrl})`,
-            maskSize: "contain",
-            maskRepeat: "no-repeat",
-            maskPosition: "center",
-            WebkitMaskImage: `url(${logoUrl})`,
-            WebkitMaskSize: "contain",
-            WebkitMaskRepeat: "no-repeat",
-            WebkitMaskPosition: "center",
-          }}
-        >
-          {/* Layer 1: Circuit Board Texture - dark base with grid pattern */}
-          <div
-            className="absolute inset-0"
-            style={{
-              background: `
-                linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(30, 41, 59, 0.9) 100%)
-              `,
-            }}
-          />
-
-          {/* Layer 1b: Dot grid pattern */}
-          <div
-            className="absolute inset-0 opacity-60"
-            style={{
-              backgroundImage: `
-                radial-gradient(circle at 3px 3px, rgba(34, 184, 207, 0.5) 1.5px, transparent 1.5px),
-                radial-gradient(circle at 15px 15px, rgba(75, 74, 148, 0.4) 1px, transparent 1px)
-              `,
-              backgroundSize: "24px 24px, 32px 32px",
-            }}
-          />
-
-          {/* Layer 1c: Fine circuit lines */}
-          <div
-            className="absolute inset-0 opacity-30"
-            style={{
-              backgroundImage: `
-                linear-gradient(0deg, rgba(34, 184, 207, 0.2) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(34, 184, 207, 0.2) 1px, transparent 1px)
-              `,
-              backgroundSize: "48px 48px",
-            }}
-          />
-
-          {/* Layer 2: The Animated Light Beam - Soft Radial Glow */}
-          <motion.div
-            className="absolute inset-y-0 w-[400px]"
-            style={{
-              background: `radial-gradient(
-                circle at center,
-                rgba(34, 184, 207, 0.15) 0%,
-                rgba(34, 184, 207, 0.05) 50%,
-                transparent 70%
-              )`,
-              filter: "blur(20px)",
-            }}
-            animate={{
-              left: ["-400px", "calc(100% + 400px)"],
-            }}
-            transition={{
-              duration: 4,
-              repeat: Number.POSITIVE_INFINITY,
-              ease: "easeInOut",
-            }}
-          />
-
-          {/* Layer 2b: Secondary subtle pulse following the glow */}
-          <motion.div
-            className="absolute inset-0 bg-[#22B8CF]"
-            style={{
-              mixBlendMode: "overlay",
-            }}
-            animate={{
-              opacity: [0, 0.1, 0],
-            }}
-            transition={{
-              duration: 4,
-              repeat: Number.POSITIVE_INFINITY,
-              ease: "easeInOut",
-              times: [0, 0.5, 1],
-            }}
-          />
+            {/* Scanner Beam */}
+            <g mask="url(#logoMask)">
+              <motion.rect
+                className="scanner-beam"
+                x="0"
+                y="0"
+                width="1379"
+                height="1755"
+                style={{
+                  fill: "url(#energyGradient)",
+                  mixBlendMode: "overlay",
+                }}
+                animate={{
+                  x: ["-1500px", "1500px"],
+                }}
+                transition={{
+                  duration: 3,
+                  repeat: Number.POSITIVE_INFINITY,
+                  ease: "linear",
+                }}
+              />
+            </g>
+          </svg>
         </div>
-
-        {/* Outer glow around the logo shape */}
-        <div
-          className="absolute inset-0 opacity-20 blur-xl"
-          style={{
-            backgroundImage: `url(${logoUrl})`,
-            backgroundSize: "contain",
-            backgroundPosition: "center",
-            backgroundRepeat: "no-repeat",
-          }}
-        />
-      </div>
-
-      {/* Ambient floating particles */}
-      <div className="absolute inset-0 pointer-events-none">
-        {[...Array(12)].map((_, i) => (
-          <motion.div
-            key={`particle-${i}`}
-            className="absolute w-1 h-1 rounded-full bg-[#22B8CF]"
-            style={{
-              left: `${30 + Math.random() * 50}%`,
-              top: `${10 + Math.random() * 80}%`,
-            }}
-            animate={{
-              opacity: [0, 0.6, 0],
-              scale: [0, 1.2, 0],
-            }}
-            transition={{
-              duration: 2.5 + Math.random() * 2,
-              repeat: Number.POSITIVE_INFINITY,
-              delay: Math.random() * 3,
-            }}
-          />
-        ))}
       </div>
     </div>
   )
