@@ -1,12 +1,39 @@
 "use client"
 
+/**
+ * =============================================================================
+ * FOOTER BİLEŞENİ
+ * =============================================================================
+ * 
+ * Sayfanın alt kısmında yer alan footer bölümü.
+ * 
+ * İçerik:
+ * - Logo ve şirket açıklaması
+ * - Hızlı bağlantılar (site haritası)
+ * - İletişim bilgileri (e-posta, telefon, adres - tıklanabilir)
+ * - Telif hakkı bildirimi
+ * 
+ * =============================================================================
+ */
+
 import { motion } from "framer-motion"
 import { Mail, Phone, MapPin } from "lucide-react"
 import Image from "next/image"
 
+// Hızlı bağlantılar - güncel site haritası
+const quickLinks = [
+  { name: "Ana Sayfa", href: "#" },
+  { name: "Çözümlerimiz", href: "#solutions-section" },
+  { name: "İletişim", href: "#footer" },
+]
+
+// Google Maps adresi - URL encode edilmiş
+const googleMapsUrl = "https://www.google.com/maps/search/?api=1&query=Soğanlık+Yeni+Mah.+Pamukkale+Sokak+No:9C+Bumerang+9C:195+34880+Kartal+İstanbul"
+
 export default function Footer() {
   return (
-    <footer className="relative mt-16 bg-[#070B14]" id="contact">
+    <footer className="relative mt-16 bg-[#070B14]" id="footer">
+      {/* Üst dalga SVG - Footer'a geçiş efekti */}
       <div className="absolute top-0 left-0 right-0 -translate-y-full overflow-hidden">
         <svg
           viewBox="0 0 1440 120"
@@ -27,6 +54,7 @@ export default function Footer() {
         </svg>
       </div>
 
+      {/* Ana Footer İçeriği */}
       <div className="max-w-7xl mx-auto px-4 md:px-8 py-16">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -35,7 +63,7 @@ export default function Footer() {
           transition={{ duration: 0.6 }}
           className="grid md:grid-cols-3 gap-12"
         >
-          {/* Logo & Description */}
+          {/* Logo ve Şirket Açıklaması */}
           <div>
             <div className="flex items-center gap-3 mb-4">
               <div className="relative w-10 h-10">
@@ -50,41 +78,66 @@ export default function Footer() {
             </p>
           </div>
 
-          {/* Quick Links */}
-          <div>
+          {/* Hızlı Bağlantılar - Ortalanmış */}
+          <div className="flex flex-col items-center md:items-center">
             <h4 className="text-foreground font-semibold mb-4">Hızlı Bağlantılar</h4>
-            <ul className="space-y-2">
-              {["Ana Sayfa", "Hakkımızda", "Çözümlerimiz", "Projeler", "İletişim"].map((link) => (
-                <li key={link}>
-                  <a href="#" className="text-muted-foreground hover:text-[#22B8CF] transition-colors text-sm">
-                    {link}
+            <ul className="space-y-2 text-center md:text-center">
+              {quickLinks.map((link) => (
+                <li key={link.name}>
+                  <a
+                    href={link.href}
+                    className="text-muted-foreground hover:text-[#22B8CF] transition-colors text-sm"
+                  >
+                    {link.name}
                   </a>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Contact Info */}
+          {/* İletişim Bilgileri */}
           <div>
             <h4 className="text-foreground font-semibold mb-4">İletişim</h4>
             <ul className="space-y-3">
-              <li className="flex items-center gap-3 text-muted-foreground text-sm">
-                <Mail className="w-4 h-4 text-[#22B8CF] shrink-0" />
-                <span>info@sinapstek.com</span>
+              {/* E-posta - Tıklanabilir mailto linki */}
+              <li>
+                <a
+                  href="mailto:info@sinapstek.com"
+                  className="flex items-center gap-3 text-muted-foreground text-sm hover:text-[#22B8CF] transition-colors"
+                >
+                  <Mail className="w-4 h-4 text-[#22B8CF] shrink-0" />
+                  <span>info@sinapstek.com</span>
+                </a>
               </li>
-              <li className="flex items-center gap-3 text-muted-foreground text-sm">
-                <Phone className="w-4 h-4 text-[#22B8CF] shrink-0" />
-                <span>+90 (312) 000 00 00</span>
+
+              {/* Telefon - Tıklanabilir tel linki */}
+              <li>
+                <a
+                  href="tel:+905322062195"
+                  className="flex items-center gap-3 text-muted-foreground text-sm hover:text-[#22B8CF] transition-colors"
+                >
+                  <Phone className="w-4 h-4 text-[#22B8CF] shrink-0" />
+                  <span>+90 532 206 21 95</span>
+                </a>
               </li>
-              <li className="flex items-start gap-3 text-muted-foreground text-sm">
-                <MapPin className="w-4 h-4 text-[#22B8CF] mt-0.5 shrink-0" />
-                <span>Ankara Teknoloji Geliştirme Bölgesi, Ankara, Türkiye</span>
+
+              {/* Adres - Tıklanabilir Google Maps linki */}
+              <li>
+                <a
+                  href={googleMapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-start gap-3 text-muted-foreground text-sm hover:text-[#22B8CF] transition-colors"
+                >
+                  <MapPin className="w-4 h-4 text-[#22B8CF] mt-0.5 shrink-0" />
+                  <span>Soğanlık Yeni Mah. Pamukkale Sokak. No:9C Bumerang, 9C:195, 34880 Kartal/İstanbul</span>
+                </a>
               </li>
             </ul>
           </div>
         </motion.div>
 
-        {/* Copyright */}
+        {/* Telif Hakkı Bildirimi */}
         <motion.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}

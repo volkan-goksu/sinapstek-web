@@ -1,13 +1,30 @@
 "use client"
 
+/**
+ * =============================================================================
+ * ÇÖZÜMLER BÖLÜMÜ BİLEŞENİ
+ * =============================================================================
+ * 
+ * Sinapstek'in sunduğu 3 ana çözüm kategorisini listeler:
+ * 1. Elektronik Tasarım ve Yazılım
+ * 2. ATM Güvenlik Sistemleri Danışmanlığı
+ * 3. Akıllı Kilit Ürünleri
+ * 
+ * Sol tarafta sticky sidebar ile kategori seçimi yapılır.
+ * Sağ tarafta seçilen kategorinin kartları gösterilir.
+ * 
+ * =============================================================================
+ */
+
 import { useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import SolutionCard from "./solution-card"
 
+// Üç ana çözüm kategorisi ve içerdikleri hizmetler
 const solutionCategories = [
   {
-    id: "elektronik",
-    name: "Elektronik Tasarım",
+    id: "elektronik-yazilim",
+    name: "Elektronik Tasarım ve Yazılım",
     solutions: [
       {
         title: "PCB Tasarımı",
@@ -20,93 +37,66 @@ const solutionCategories = [
           "Mikrodenetleyici ve FPGA tabanlı gömülü sistem çözümleri ile özel ihtiyaçlarınıza uygun donanım tasarlıyoruz.",
       },
       {
-        title: "Prototip Üretimi",
-        description: "Hızlı prototipleme ve test süreçleri ile ürün geliştirme döngüsünü kısaltıyoruz.",
-      },
-    ],
-  },
-  {
-    id: "iot",
-    name: "IoT Çözümleri",
-    solutions: [
-      {
-        title: "Akıllı Sensörler",
-        description: "Endüstriyel ve tüketici uygulamaları için özel sensör modülleri ve veri toplama sistemleri.",
-      },
-      {
-        title: "Kablosuz İletişim",
-        description: "LoRa, Zigbee, Bluetooth ve Wi-Fi protokolleri ile güvenilir kablosuz bağlantı çözümleri.",
-      },
-      {
-        title: "Bulut Entegrasyonu",
-        description: "IoT verilerinizi bulut platformlarına entegre ederek gerçek zamanlı izleme ve analiz.",
-      },
-    ],
-  },
-  {
-    id: "goruntu",
-    name: "Görüntü İşleme",
-    solutions: [
-      {
-        title: "Makine Görüşü",
-        description: "Endüstriyel kalite kontrol ve otomasyon için yüksek hızlı görüntü işleme sistemleri.",
-      },
-      {
-        title: "Yapay Zeka",
-        description: "Derin öğrenme algoritmaları ile nesne tanıma, sınıflandırma ve anomali tespiti.",
-      },
-      {
-        title: "Kamera Sistemleri",
-        description: "Özel optik tasarımlar ve kamera modülleri ile hassas görüntüleme çözümleri.",
-      },
-    ],
-  },
-  {
-    id: "yazilim",
-    name: "Yazılım Geliştirme",
-    solutions: [
-      {
         title: "Firmware Geliştirme",
-        description: "Gömülü sistemler için optimize edilmiş, güvenilir ve verimli firmware çözümleri.",
-      },
-      {
-        title: "Masaüstü Uygulamalar",
-        description: "Cihaz kontrolü ve veri yönetimi için kullanıcı dostu masaüstü yazılımlar.",
-      },
-      {
-        title: "API Entegrasyonu",
-        description: "Üçüncü parti sistemlerle entegrasyon için güvenli ve ölçeklenebilir API çözümleri.",
+        description: "Gömülü sistemler için optimize edilmiş, güvenilir ve verimli firmware çözümleri sunuyoruz.",
       },
     ],
   },
   {
-    id: "danismanlik",
-    name: "Danışmanlık",
+    id: "atm-guvenlik",
+    name: "ATM Güvenlik Sistemleri Danışmanlığı",
     solutions: [
       {
-        title: "Teknik Analiz",
-        description: "Mevcut sistemlerinizin analizi ve optimizasyon önerileri ile verimliliğinizi artırın.",
+        title: "Güvenlik Analizi",
+        description:
+          "ATM sistemlerinin güvenlik açıklarını tespit eder ve kapsamlı güvenlik raporları hazırlarız.",
       },
       {
-        title: "Ürün Yol Haritası",
-        description: "Fikrinizi ürüne dönüştürmek için stratejik planlama ve teknik danışmanlık hizmetleri.",
+        title: "Anti-Skimming Çözümleri",
+        description:
+          "Kart kopyalama ve veri hırsızlığına karşı ileri teknoloji koruma sistemleri geliştiriyoruz.",
       },
       {
-        title: "Eğitim ve Destek",
-        description: "Ekibinize özel eğitim programları ve sürekli teknik destek hizmetleri.",
+        title: "Donanım Güvenliği",
+        description:
+          "Fiziksel saldırılara karşı ATM kasaları ve bileşenlerinin güvenlik değerlendirmesini yapıyoruz.",
+      },
+    ],
+  },
+  {
+    id: "akilli-kilit",
+    name: "Akıllı Kilit Ürünleri",
+    solutions: [
+      {
+        title: "Biyometrik Kilitler",
+        description:
+          "Parmak izi, yüz tanıma ve iris tarama teknolojileri ile güvenli erişim çözümleri sunuyoruz.",
+      },
+      {
+        title: "Mobil Erişim",
+        description:
+          "Akıllı telefonlar üzerinden Bluetooth ve NFC ile kilitleri uzaktan kontrol edebilirsiniz.",
+      },
+      {
+        title: "Merkezi Yönetim",
+        description:
+          "Tüm kilit ve erişim noktalarını tek bir platformdan yönetmenizi sağlayan bulut tabanlı çözümler.",
       },
     ],
   },
 ]
 
 export default function SolutionsSection() {
+  // Aktif kategori durumu - varsayılan olarak ilk kategori seçili
   const [activeCategory, setActiveCategory] = useState(solutionCategories[0].id)
 
+  // Seçili kategorinin çözümlerini al
   const activeSolutions = solutionCategories.find((cat) => cat.id === activeCategory)?.solutions || []
 
   return (
-    <section className="relative z-10 py-20 pb-32 px-4 md:px-8 bg-background" id="solutions">
+    <section className="relative z-10 py-20 pb-32 px-4 md:px-8 bg-background" id="solutions-section">
       <div className="max-w-7xl mx-auto">
+        {/* Bölüm Başlığı */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -120,13 +110,13 @@ export default function SolutionsSection() {
             </span>
           </h2>
           <p className="text-muted-foreground text-lg max-w-2xl text-pretty">
-            Elektronik tasarımdan yazılım geliştirmeye, IoT{"'"}tan görüntü işlemeye kadar geniş yelpazede mühendislik
-            hizmetleri sunuyoruz.
+            Elektronik tasarım, ATM güvenliği ve akıllı kilit sistemleri alanlarında uzman mühendislik hizmetleri sunuyoruz.
           </p>
         </motion.div>
 
+        {/* İçerik Alanı - Sidebar + Kartlar */}
         <div className="flex flex-col lg:flex-row gap-8">
-          {/* Sticky Sidebar */}
+          {/* Sol Sidebar - Kategori Navigasyonu */}
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -139,23 +129,21 @@ export default function SolutionsSection() {
                 <motion.button
                   key={category.id}
                   onClick={() => setActiveCategory(category.id)}
-                  className={`w-full text-left px-4 py-3 rounded-lg transition-all duration-300 relative group ${
-                    activeCategory === category.id
+                  className={`w-full text-left px-4 py-3 rounded-lg transition-all duration-300 relative group ${activeCategory === category.id
                       ? "text-foreground bg-[#22B8CF]/10"
                       : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
-                  }`}
+                    }`}
                   initial={{ opacity: 0, x: -20 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1, duration: 0.4 }}
                 >
-                  {/* Active indicator bar */}
+                  {/* Aktif gösterge çubuğu */}
                   <span
-                    className={`absolute left-0 top-1/2 -translate-y-1/2 w-1 rounded-full transition-all duration-300 ${
-                      activeCategory === category.id
+                    className={`absolute left-0 top-1/2 -translate-y-1/2 w-1 rounded-full transition-all duration-300 ${activeCategory === category.id
                         ? "h-8 bg-gradient-to-b from-[#22B8CF] to-[#5B8DEF]"
                         : "h-0 bg-transparent group-hover:h-4 group-hover:bg-[#22B8CF]/50"
-                    }`}
+                      }`}
                   />
                   <span className="font-medium">{category.name}</span>
                 </motion.button>
@@ -163,7 +151,7 @@ export default function SolutionsSection() {
             </nav>
           </motion.div>
 
-          {/* Solutions Grid */}
+          {/* Sağ Taraf - Çözüm Kartları Grid */}
           <div className="lg:w-3/4">
             <AnimatePresence mode="wait">
               <motion.div
