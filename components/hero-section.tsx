@@ -5,11 +5,13 @@
  * HERO BÖLÜMÜ BİLEŞENİ
  * =============================================================================
  * 
- * Ana sayfa tanıtım bölümü. Şunları içerir:
- * - Arka plan görseli (hero-background-wider.png)
- * - Ana başlık ve alt başlık
- * - "Çözümlerimiz" ve "İletişime Geç" butonları
- * - Alt kısımda gradient overlay
+ * Ana sayfa tanıtım bölümü.
+ * 
+ * İçerik:
+ * - Arka plan görseli (hero-background-wider.png) + %30-40 koyu overlay
+ * - Ana başlık: "Teknolojide Sinaptik Bağlar Kurun"
+ * - Alt metin: İşletme odaklı mühendislik partneri mesajı
+ * - "Hizmetlerimiz" ve "İletişime Geç" butonları (smooth scroll ile)
  * 
  * =============================================================================
  */
@@ -35,15 +37,15 @@ export default function HeroSection() {
       <div
         className="absolute inset-0 z-0"
         style={{
-          backgroundImage: "url('/images/hero-background-wider.png')",
+          backgroundImage: "url('/images/hero-background.png')",
           backgroundSize: "cover",
           backgroundPosition: "center",
           backgroundRepeat: "no-repeat",
         }}
       />
 
-      {/* Arka plan üzerinde koyu overlay - okunabilirlik için */}
-      <div className="absolute inset-0 z-0 bg-background/60" />
+      {/* Koyu Overlay - Metin okunabilirliği için %35 karartma */}
+      <div className="absolute inset-0 z-0 bg-black/35" />
 
       {/* Hero İçerik Bölümü - Sol tarafa hizalı */}
       <div className="relative z-10 px-4 md:px-8 max-w-7xl mx-auto w-full">
@@ -53,36 +55,28 @@ export default function HeroSection() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
           >
-            {/* Ana Başlık */}
+            {/* Ana Başlık - Yeni metin */}
             <motion.h1
-              className="text-5xl md:text-7xl font-bold mb-6 text-balance"
+              className="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 text-balance text-white"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2, duration: 0.8 }}
             >
+              Teknolojide{" "}
               <span className="bg-gradient-to-r from-[#4B4A94] via-[#5B8DEF] to-[#22B8CF] bg-clip-text text-transparent">
-                Sinapstek
-              </span>
+                Sinaptik Bağlar
+              </span>{" "}
+              Kurun
             </motion.h1>
 
-            {/* Alt Başlık */}
+            {/* Alt Metin - Yeni içerik */}
             <motion.p
-              className="text-xl md:text-2xl text-muted-foreground mb-4 text-pretty"
+              className="text-lg md:text-xl text-white/90 mb-10 max-w-xl text-pretty leading-relaxed"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4, duration: 0.8 }}
             >
-              Yenilikçi Elektronik Çözümler
-            </motion.p>
-
-            {/* Açıklama Metni */}
-            <motion.p
-              className="text-lg text-muted-foreground/80 mb-10 max-w-xl text-pretty"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.5, duration: 0.8 }}
-            >
-              IoT, görüntü işleme ve elektronik tasarım alanlarında uçtan uca mühendislik hizmetleri sunuyoruz.
+              İşletmenize özel elektronik tasarım ve akıllı güvenlik sistemlerinde yenilikçi mühendislik partneriniz.
             </motion.p>
 
             {/* Aksiyon Butonları */}
@@ -92,20 +86,20 @@ export default function HeroSection() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.6, duration: 0.8 }}
             >
-              {/* Çözümlerimiz Butonu - Solutions section'a smooth scroll */}
+              {/* Hizmetlerimiz Butonu - Solutions section'a smooth scroll */}
               <Button
                 size="lg"
                 className="bg-gradient-to-r from-[#22B8CF] to-[#5B8DEF] text-white hover:opacity-90 transition-opacity px-8"
                 onClick={() => scrollToSection("solutions-section")}
               >
-                Çözümlerimiz
+                Hizmetlerimiz
               </Button>
 
               {/* İletişime Geç Butonu - Footer'a smooth scroll */}
               <Button
                 size="lg"
                 variant="outline"
-                className="border-[#22B8CF]/50 text-[#22B8CF] hover:bg-[#22B8CF]/10 px-8 bg-transparent"
+                className="border-white/50 text-white hover:bg-white/10 px-8 bg-transparent"
                 onClick={() => scrollToSection("footer")}
               >
                 İletişime Geç

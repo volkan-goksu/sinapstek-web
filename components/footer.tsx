@@ -9,7 +9,7 @@
  * 
  * İçerik:
  * - Logo ve şirket açıklaması
- * - Hızlı bağlantılar (site haritası)
+ * - Hızlı bağlantılar (güncel site haritası: Ana Sayfa, Hizmetlerimiz, Hakkımızda, İletişim)
  * - İletişim bilgileri (e-posta, telefon, adres - tıklanabilir)
  * - Telif hakkı bildirimi
  * 
@@ -20,10 +20,11 @@ import { motion } from "framer-motion"
 import { Mail, Phone, MapPin } from "lucide-react"
 import Image from "next/image"
 
-// Hızlı bağlantılar - güncel site haritası
+// Hızlı bağlantılar - güncel site haritası (4 link, ortalı hizalama)
 const quickLinks = [
   { name: "Ana Sayfa", href: "#" },
-  { name: "Çözümlerimiz", href: "#solutions-section" },
+  { name: "Hizmetlerimiz", href: "#solutions-section" },
+  { name: "Hakkımızda", href: "#about-section" },
   { name: "İletişim", href: "#footer" },
 ]
 
@@ -31,6 +32,27 @@ const quickLinks = [
 const googleMapsUrl = "https://www.google.com/maps/search/?api=1&query=Soğanlık+Yeni+Mah.+Pamukkale+Sokak+No:9C+Bumerang+9C:195+34880+Kartal+İstanbul"
 
 export default function Footer() {
+  /**
+   * Smooth scroll fonksiyonu
+   * Anchor linklere tıklandığında yumuşak geçiş sağlar
+   */
+  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    // Ana sayfa için özel durum
+    if (href === "#") {
+      e.preventDefault()
+      window.scrollTo({ top: 0, behavior: "smooth" })
+      return
+    }
+
+    // Diğer linkler için smooth scroll
+    e.preventDefault()
+    const targetId = href.replace("#", "")
+    const element = document.getElementById(targetId)
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth" })
+    }
+  }
+
   return (
     <footer className="relative mt-16 bg-[#070B14]" id="footer">
       {/* Üst dalga SVG - Footer'a geçiş efekti */}
@@ -78,15 +100,16 @@ export default function Footer() {
             </p>
           </div>
 
-          {/* Hızlı Bağlantılar - Ortalanmış */}
-          <div className="flex flex-col items-center md:items-center">
+          {/* Hızlı Bağlantılar - Ortalanmış ve Dengeli */}
+          <div className="flex flex-col items-center">
             <h4 className="text-foreground font-semibold mb-4">Hızlı Bağlantılar</h4>
-            <ul className="space-y-2 text-center md:text-center">
+            <ul className="space-y-2 text-center">
               {quickLinks.map((link) => (
                 <li key={link.name}>
                   <a
                     href={link.href}
-                    className="text-muted-foreground hover:text-[#22B8CF] transition-colors text-sm"
+                    onClick={(e) => handleLinkClick(e, link.href)}
+                    className="text-muted-foreground hover:text-[#22B8CF] transition-colors text-sm cursor-pointer"
                   >
                     {link.name}
                   </a>

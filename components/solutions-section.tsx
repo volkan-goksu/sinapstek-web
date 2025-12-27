@@ -2,10 +2,10 @@
 
 /**
  * =============================================================================
- * ÇÖZÜMLER BÖLÜMÜ BİLEŞENİ
+ * YENİ HİZMETLERİMİZ BÖLÜMÜ BİLEŞENİ
  * =============================================================================
  * 
- * Sinapstek'in sunduğu 3 ana çözüm kategorisini listeler:
+ * Sinapstek'in sunduğu 3 ana hizmet kategorisini listeler:
  * 1. Elektronik Tasarım ve Yazılım
  * 2. ATM Güvenlik Sistemleri Danışmanlığı
  * 3. Akıllı Kilit Ürünleri
@@ -20,25 +20,26 @@ import { useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import SolutionCard from "./solution-card"
 
-// Üç ana çözüm kategorisi ve içerdikleri hizmetler
+// Üç ana hizmet kategorisi ve güncellenmiş kart içerikleri
 const solutionCategories = [
   {
     id: "elektronik-yazilim",
     name: "Elektronik Tasarım ve Yazılım",
     solutions: [
       {
-        title: "PCB Tasarımı",
+        title: "Endüstriyel PCB Tasarımı",
         description:
-          "Yüksek frekanslı ve çok katmanlı PCB tasarımları ile endüstriyel standartlarda elektronik kartlar geliştiriyoruz.",
+          "Yüksek frekanslı ve çok katmanlı kart tasarımları ile endüstriyel standartlarda, uzun ömürlü donanım çözümleri geliştiriyoruz.",
       },
       {
-        title: "Gömülü Sistemler",
+        title: "Gömülü Sistem Geliştirme",
         description:
-          "Mikrodenetleyici ve FPGA tabanlı gömülü sistem çözümleri ile özel ihtiyaçlarınıza uygun donanım tasarlıyoruz.",
+          "Mikrodenetleyici ve FPGA tabanlı mimarilerle, projenize özel yüksek performanslı gömülü yazılım ve donanım entegrasyonu sağlıyoruz.",
       },
       {
-        title: "Firmware Geliştirme",
-        description: "Gömülü sistemler için optimize edilmiş, güvenilir ve verimli firmware çözümleri sunuyoruz.",
+        title: "Uçtan Uca Yazılım Çözümleri",
+        description:
+          "Cihaz seviyesinden bulut platformuna kadar, donanımınızla tam uyumlu çalışan güvenilir ve ölçeklenebilir firmware ve uygulama yazılımları geliştiriyoruz.",
       },
     ],
   },
@@ -47,19 +48,19 @@ const solutionCategories = [
     name: "ATM Güvenlik Sistemleri Danışmanlığı",
     solutions: [
       {
-        title: "Güvenlik Analizi",
+        title: "Kapsamlı Güvenlik Analizi",
         description:
-          "ATM sistemlerinin güvenlik açıklarını tespit eder ve kapsamlı güvenlik raporları hazırlarız.",
+          "ATM noktalarındaki fiziksel ve dijital zayıf noktaları tespit ederek, küresel standartlarda detaylı risk değerlendirme raporları sunuyoruz.",
       },
       {
-        title: "Anti-Skimming Çözümleri",
+        title: "Anti-Skimming Teknolojileri",
         description:
-          "Kart kopyalama ve veri hırsızlığına karşı ileri teknoloji koruma sistemleri geliştiriyoruz.",
+          "Kart kopyalama ve veri hırsızlığına karşı geliştirilen ileri seviye elektronik savunma sistemleri ile finansal varlıklarınızı koruyoruz.",
       },
       {
-        title: "Donanım Güvenliği",
+        title: "Fiziksel Zırh ve Donanım Güvenliği",
         description:
-          "Fiziksel saldırılara karşı ATM kasaları ve bileşenlerinin güvenlik değerlendirmesini yapıyoruz.",
+          "Fiziksel müdahalelere ve saldırılara karşı ATM kasalarının yapısal güvenliğini artırıcı mühendislik çözümleri ve denetim hizmetleri sağlıyoruz.",
       },
     ],
   },
@@ -68,19 +69,19 @@ const solutionCategories = [
     name: "Akıllı Kilit Ürünleri",
     solutions: [
       {
-        title: "Biyometrik Kilitler",
+        title: "Bulut Tabanlı Erişim Yönetimi",
         description:
-          "Parmak izi, yüz tanıma ve iris tarama teknolojileri ile güvenli erişim çözümleri sunuyoruz.",
+          "Mekan fark etmeksizin, tüm giriş noktalarını tek bir platform üzerinden anlık olarak izleyebilir ve yetkilendirmeleri yönetebilirsiniz.",
       },
       {
-        title: "Mobil Erişim",
+        title: "Biyometrik ve Mobil Kimlik",
         description:
-          "Akıllı telefonlar üzerinden Bluetooth ve NFC ile kilitleri uzaktan kontrol edebilirsiniz.",
+          "Parmak izi, yüz tanıma ve mobil uygulama üzerinden güvenli erişim protokolleri ile geleneksel anahtarların risklerini ortadan kaldırıyoruz.",
       },
       {
-        title: "Merkezi Yönetim",
+        title: "Entegre Güvenlik Ekosistemi",
         description:
-          "Tüm kilit ve erişim noktalarını tek bir platformdan yönetmenizi sağlayan bulut tabanlı çözümler.",
+          "Mevcut alarm ve kamera sistemleriyle tam entegre çalışabilen, yüksek güvenlikli ve enerji verimli akıllı kilit donanımları sunuyoruz.",
       },
     ],
   },
@@ -96,7 +97,7 @@ export default function SolutionsSection() {
   return (
     <section className="relative z-10 py-20 pb-32 px-4 md:px-8 bg-background" id="solutions-section">
       <div className="max-w-7xl mx-auto">
-        {/* Bölüm Başlığı */}
+        {/* Bölüm Başlığı - "Yeni Hizmetlerimiz" */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -106,7 +107,7 @@ export default function SolutionsSection() {
         >
           <h2 className="text-3xl md:text-4xl font-bold mb-4 text-balance">
             <span className="bg-gradient-to-r from-[#4B4A94] to-[#22B8CF] bg-clip-text text-transparent">
-              Çözümlerimiz
+              Yeni Hizmetlerimiz
             </span>
           </h2>
           <p className="text-muted-foreground text-lg max-w-2xl text-pretty">
@@ -151,7 +152,7 @@ export default function SolutionsSection() {
             </nav>
           </motion.div>
 
-          {/* Sağ Taraf - Çözüm Kartları Grid */}
+          {/* Sağ Taraf - Hizmet Kartları Grid */}
           <div className="lg:w-3/4">
             <AnimatePresence mode="wait">
               <motion.div
