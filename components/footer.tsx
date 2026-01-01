@@ -54,24 +54,26 @@ export default function Footer() {
   }
 
   return (
-    <footer className="relative mt-16 bg-[#070B14]" id="footer">
-      {/* Üst dalga SVG - Footer'a geçiş efekti */}
+    <footer className="relative bg-[#0A0F1A]" id="footer">
+      {/* Üst dalga SVG - Footer'a geçiş efekti - S şekli dalga formu */}
       <div className="absolute top-0 left-0 right-0 -translate-y-full overflow-hidden">
         <svg
-          viewBox="0 0 1440 120"
+          viewBox="0 0 1440 180"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
-          className="w-full h-24 md:h-32"
+          className="w-full h-32 md:h-44"
           preserveAspectRatio="none"
         >
+          {/* Ana S şekli dalga - belirgin kıvrımlar */}
           <path
-            d="M0 120L48 110C96 100 192 80 288 70C384 60 480 60 576 65C672 70 768 80 864 85C960 90 1056 90 1152 85C1248 80 1344 70 1392 65L1440 60V120H1392C1344 120 1248 120 1152 120C1056 120 960 120 864 120C768 120 672 120 576 120C480 120 384 120 288 120C192 120 96 120 48 120H0Z"
-            fill="#070B14"
+            d="M0 180L60 165C120 150 240 120 360 95C480 70 600 50 720 60C840 70 960 110 1080 125C1200 140 1320 130 1380 125L1440 120V180H1380C1320 180 1200 180 1080 180C960 180 840 180 720 180C600 180 480 180 360 180C240 180 120 180 60 180H0Z"
+            fill="#0A0F1A"
           />
+          {/* İkinci katman S dalgası - derinlik efekti */}
           <path
-            d="M0 120L48 115C96 110 192 100 288 95C384 90 480 90 576 92C672 95 768 100 864 102C960 105 1056 105 1152 100C1248 95 1344 85 1392 80L1440 75V120H1392C1344 120 1248 120 1152 120C1056 120 960 120 864 120C768 120 672 120 576 120C480 120 384 120 288 120C192 120 96 120 48 120H0Z"
-            fill="#070B14"
-            fillOpacity="0.7"
+            d="M0 180L80 170C160 160 320 140 480 115C640 90 800 60 960 70C1120 80 1280 130 1360 155L1440 180V180H1360C1280 180 1120 180 960 180C800 180 640 180 480 180C320 180 160 180 80 180H0Z"
+            fill="#0A0F1A"
+            fillOpacity="0.5"
           />
         </svg>
       </div>

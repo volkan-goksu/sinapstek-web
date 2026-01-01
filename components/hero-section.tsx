@@ -13,18 +13,31 @@
  * - Alt metin: İşletme odaklı mühendislik partneri mesajı
  * - Aksiyon butonları (smooth scroll ile)
  * 
- * Katmanlar:
- * 1. Arka plan görseli (hero-background.png) - mask ile kenar fade
- * 2. Kenar kaynaştırma overlay - görselin site arka planıyla birleşmesi
- * 3. Sol karartma overlay - yazı okunabilirliği için
+ * Animasyonlar splash screen bitiminde tetiklenir.
  * 
  * =============================================================================
  */
 
+import { useState, useEffect } from "react"
 import { motion } from "framer-motion"
 import { Button } from "@/components/ui/button"
 
+// Splash screen süresi (splash-screen.tsx ile senkronize)
+const SPLASH_DURATION = 2000
+
 export default function HeroSection() {
+  // Animasyonların başlatılıp başlatılmayacağı
+  const [startAnimations, setStartAnimations] = useState(false)
+
+  // Splash screen bitiminde animasyonları başlat
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setStartAnimations(true)
+    }, SPLASH_DURATION + 500) // Splash fade-out için 500ms ekstra
+
+    return () => clearTimeout(timer)
+  }, [])
+
   /**
    * Smooth scroll fonksiyonu
    * Belirtilen section ID'sine yumuşak kaydırma yapar
@@ -37,12 +50,30 @@ export default function HeroSection() {
   }
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-24 bg-[#020617]">
+    <section className="relative h-screen flex items-end md:items-center justify-center overflow-hidden pb-8 md:pb-0 pt-16 md:pt-24 bg-[#020617]">
 
-      {/* 1. KATMAN: Arka Plan Görseli */}
-      {/* Mask ile kenarlar yumuşak geçişle saydam hale geliyor */}
+      {/* 1. KATMAN: Arka Plan Görseli - Mobil (Cover ile tam ekran, çip ortalı) */}
       <div
-        className="absolute inset-0 z-0"
+        className="absolute inset-0 z-0 md:hidden"
+        style={{
+          backgroundImage: "url('/images/hero-background.png')",
+          backgroundSize: "cover",
+          backgroundPosition: "70% top",
+          backgroundRepeat: "no-repeat",
+        }}
+      />
+
+      {/* Mobil için üst ve alt fade overlay */}
+      <div
+        className="absolute inset-0 z-0 pointer-events-none md:hidden"
+        style={{
+          background: "linear-gradient(to bottom, #020617 0%, transparent 15%, transparent 55%, #020617 100%)"
+        }}
+      />
+
+      {/* Desktop için yatay mask ile arka plan */}
+      <div
+        className="absolute inset-0 z-0 pointer-events-none hidden md:block"
         style={{
           backgroundImage: "url('/images/hero-background.png')",
           backgroundSize: "100%",
@@ -53,21 +84,28 @@ export default function HeroSection() {
         }}
       />
 
-      {/* 2. KATMAN: Kenar Kaynaştırma Overlay */}
-      {/* Görselin bittiği yerleri site arka plan rengiyle boyar */}
+      {/* 2. KATMAN: Kenar Kaynaştırma Overlay - Sadece Desktop */}
       <div
-        className="absolute inset-0 z-0 pointer-events-none"
+        className="absolute inset-0 z-0 pointer-events-none hidden md:block"
         style={{
           background: "linear-gradient(to right, #020617 0%, transparent 35%, transparent 65%, #020617 100%)"
         }}
       />
 
-      {/* 3. KATMAN: Sol Karartma Overlay */}
-      {/* Yazıların daha iyi okunması için sol tarafı karartır */}
+      {/* 3. KATMAN: Sol Karartma Overlay - Yazı okunabilirliği için */}
+      {/* Mobil: Alt kısım karartma, Desktop: Sol taraf karartma */}
       <div
-        className="absolute inset-0 z-0 pointer-events-none"
+        className="absolute inset-0 z-0 pointer-events-none hidden md:block"
         style={{
           background: "linear-gradient(to right, rgba(2, 6, 23, 0.9) 0%, rgba(2, 6, 23, 0.4) 50%, transparent 100%)"
+        }}
+      />
+
+      {/* Mobil için alt karartma overlay - içerik okunabilirliği */}
+      <div
+        className="absolute inset-0 z-0 pointer-events-none md:hidden"
+        style={{
+          background: "linear-gradient(to top, rgba(2, 6, 23, 0.95) 0%, rgba(2, 6, 23, 0.7) 40%, rgba(2, 6, 23, 0.3) 70%, transparent 100%)"
         }}
       />
 
@@ -76,14 +114,14 @@ export default function HeroSection() {
         <div className="max-w-2xl">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
+            animate={startAnimations ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
           >
             {/* Ana Başlık */}
             <motion.h1
-              className="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 text-balance text-white"
+              className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-bold mb-4 md:mb-6 text-balance text-white"
               initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
+              animate={startAnimations ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
               transition={{ delay: 0.2, duration: 0.8 }}
             >
               Teknolojide{" "}
@@ -95,9 +133,9 @@ export default function HeroSection() {
 
             {/* Alt Metin */}
             <motion.p
-              className="text-lg md:text-xl text-white/90 mb-10 max-w-xl text-pretty leading-relaxed"
+              className="text-base sm:text-lg md:text-xl text-white/90 mb-6 md:mb-10 max-w-xl text-pretty leading-relaxed"
               initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
+              animate={startAnimations ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
               transition={{ delay: 0.4, duration: 0.8 }}
             >
               İşletmenize özel elektronik tasarım ve akıllı güvenlik sistemlerinde yenilikçi mühendislik partneriniz.
@@ -105,9 +143,9 @@ export default function HeroSection() {
 
             {/* Aksiyon Butonları */}
             <motion.div
-              className="flex flex-col sm:flex-row gap-4"
+              className="flex flex-col sm:flex-row gap-3 md:gap-4"
               initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
+              animate={startAnimations ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
               transition={{ delay: 0.6, duration: 0.8 }}
             >
               {/* Hizmetlerimiz Butonu */}
@@ -133,8 +171,8 @@ export default function HeroSection() {
         </div>
       </div>
 
-      {/* Alt Kısım Gradient Overlay */}
-      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-background to-transparent z-10" />
+      {/* Alt Kısım Gradient Overlay - Hizmetlerimiz bölümüyle geçiş */}
+      <div className="absolute bottom-0 left-0 right-0 h-16 md:h-24 bg-gradient-to-t from-background to-transparent z-10 pointer-events-none" />
     </section>
   )
 }

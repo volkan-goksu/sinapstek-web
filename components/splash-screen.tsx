@@ -21,7 +21,7 @@ import { motion, AnimatePresence } from "framer-motion"
 import Image from "next/image"
 
 // Splash screen'in görünür kalma süresi (milisaniye)
-const SPLASH_DURATION = 2500
+const SPLASH_DURATION = 2000
 
 export default function SplashScreen() {
     // Splash screen'in görünürlük durumu

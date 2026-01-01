@@ -8,14 +8,15 @@
  * Sayfanın üst kısmında sabit konumlu navigasyon çubuğu.
  * - Sinapstek logosu (animasyonlu enerji efekti ile)
  * - Ana navigasyon linkleri (smooth scroll ile)
- * - Mobil menü butonu
+ * - Mobil menü butonu (açılır/kapanır menü)
  * 
  * Logo animasyonu splash screen'deki efektle benzer bir enerji akışı gösterir.
  * 
  * =============================================================================
  */
 
-import { motion } from "framer-motion"
+import { useState } from "react"
+import { motion, AnimatePresence } from "framer-motion"
 import Link from "next/link"
 
 // Navigasyon bağlantıları - site haritası
@@ -28,6 +29,8 @@ const navLinks = [
 ]
 
 export default function Navbar() {
+  // Mobil menü açık/kapalı durumu
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   /**
    * Smooth scroll fonksiyonu
    * Anchor linklere tıklandığında yumuşak geçiş sağlar
@@ -147,13 +150,71 @@ export default function Navbar() {
               ))}
             </ul>
 
-            {/* Mobil Menü Butonu */}
-            <button className="md:hidden p-2 text-muted-foreground hover:text-[#22B8CF] transition-colors">
+            {/* Mobil Menü Butonu - Hamburger/X toggle */}
+            <button
+              className="md:hidden p-2 text-muted-foreground hover:text-[#22B8CF] transition-colors z-50"
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              aria-label={isMobileMenuOpen ? "Menüyü kapat" : "Menüyü aç"}
+            >
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+                {isMobileMenuOpen ? (
+                  // X ikonu - menü açıkken
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                ) : (
+                  // Hamburger ikonu - menü kapalıyken
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+                )}
               </svg>
             </button>
           </div>
+
+          {/* Mobil Menü Dropdown - Animasyonlu açılır menü */}
+          <AnimatePresence>
+            {isMobileMenuOpen && (
+              <motion.div
+                initial={{ opacity: 0, height: 0 }}
+                animate={{ opacity: 1, height: "auto" }}
+                exit={{ opacity: 0, height: 0 }}
+                transition={{ duration: 0.3, ease: "easeInOut" }}
+                className="md:hidden overflow-hidden"
+              >
+                <ul className="py-4 space-y-2 border-t border-[#1E293B]/50 mt-4">
+                  {navLinks.map((link, index) => (
+                    <motion.li
+                      key={link.name}
+                      initial={{ opacity: 0, x: -20 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: 0.05 * index, duration: 0.3 }}
+                    >
+                      <a
+                        href={link.href}
+                        onClick={(e) => {
+                          e.preventDefault()
+                          // Önce menüyü kapat, sonra scroll yap
+                          setIsMobileMenuOpen(false)
+                          // Menü kapanma animasyonu için kısa gecikme
+                          setTimeout(() => {
+                            if (link.href === "#") {
+                              window.scrollTo({ top: 0, behavior: "smooth" })
+                            } else {
+                              const targetId = link.href.replace("#", "")
+                              const element = document.getElementById(targetId)
+                              if (element) {
+                                element.scrollIntoView({ behavior: "smooth" })
+                              }
+                            }
+                          }, 300)
+                        }}
+                        className="block py-3 px-4 text-muted-foreground hover:text-[#22B8CF] hover:bg-[#1E293B]/30 rounded-lg transition-all text-base font-medium"
+                      >
+                        {link.name}
+                      </a>
+                    </motion.li>
+                  ))}
+                </ul>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </nav>
       </div>
     </motion.header>

@@ -107,7 +107,7 @@ export default function SolutionsSection() {
         >
           <h2 className="text-3xl md:text-4xl font-bold mb-4 text-balance">
             <span className="bg-gradient-to-r from-[#4B4A94] to-[#22B8CF] bg-clip-text text-transparent">
-              Yeni Hizmetlerimiz
+              Hizmetlerimiz
             </span>
           </h2>
           <p className="text-muted-foreground text-lg max-w-2xl text-pretty">
@@ -131,8 +131,8 @@ export default function SolutionsSection() {
                   key={category.id}
                   onClick={() => setActiveCategory(category.id)}
                   className={`w-full text-left px-4 py-3 rounded-lg transition-all duration-300 relative group ${activeCategory === category.id
-                      ? "text-foreground bg-[#22B8CF]/10"
-                      : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
+                    ? "text-foreground bg-[#22B8CF]/10"
+                    : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
                     }`}
                   initial={{ opacity: 0, x: -20 }}
                   whileInView={{ opacity: 1, x: 0 }}
@@ -142,8 +142,8 @@ export default function SolutionsSection() {
                   {/* Aktif gösterge çubuğu */}
                   <span
                     className={`absolute left-0 top-1/2 -translate-y-1/2 w-1 rounded-full transition-all duration-300 ${activeCategory === category.id
-                        ? "h-8 bg-gradient-to-b from-[#22B8CF] to-[#5B8DEF]"
-                        : "h-0 bg-transparent group-hover:h-4 group-hover:bg-[#22B8CF]/50"
+                      ? "h-8 bg-gradient-to-b from-[#22B8CF] to-[#5B8DEF]"
+                      : "h-0 bg-transparent group-hover:h-4 group-hover:bg-[#22B8CF]/50"
                       }`}
                   />
                   <span className="font-medium">{category.name}</span>

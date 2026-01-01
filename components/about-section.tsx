@@ -16,7 +16,7 @@ import Image from "next/image"
 
 export default function AboutSection() {
     return (
-        <section className="relative z-10 py-20 px-4 md:px-8 bg-[#070B14]" id="about-section">
+        <section className="relative z-10 pt-20 pb-32 px-4 md:px-8 bg-[#070B14]" id="about-section">
             <div className="max-w-7xl mx-auto">
                 <div className="grid md:grid-cols-2 gap-12 items-center">
                     {/* Sol Taraf - İçerik */}
