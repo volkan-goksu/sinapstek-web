@@ -1,13 +1,32 @@
+/**
+ * =============================================================================
+ * LAYOUT BİLEŞENİ
+ * =============================================================================
+ * 
+ * Uygulamanın kök layout bileşeni.
+ * Tüm sayfalar için ortak HTML yapısı, meta bilgileri ve global stilleri içerir.
+ * 
+ * =============================================================================
+ */
+
 import type React from "react"
 import type { Metadata } from "next"
 import { Geist, Geist_Mono } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import "./globals.css"
 
-const _geist = Geist({ subsets: ["latin"] })
-const _geistMono = Geist_Mono({ subsets: ["latin"] })
+// Geist font ailesi - Modern ve okunabilir tipografi
+const geistSans = Geist({
+  variable: "--font-geist-sans",
+  subsets: ["latin"],
+})
 
-// <CHANGE> Updated metadata for Sinapstek
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+})
+
+// Sinapstek site meta bilgileri - SEO ve sosyal medya paylaşımları için
 export const metadata: Metadata = {
   title: "Sinapstek | Yenilikçi Elektronik Çözümler",
   description: "IoT, görüntü işleme ve elektronik tasarım alanlarında uçtan uca mühendislik hizmetleri.",
@@ -24,12 +43,14 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    // <CHANGE> Added dark class for dark mode only
+    // Sadece koyu tema kullanılıyor - dark class ile aktif edilir
     <html lang="tr" className="dark">
-      <body className={`font-sans antialiased`}>
+      <body className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased`}>
         {children}
+        {/* Vercel Analytics - Ziyaretçi istatistikleri */}
         <Analytics />
       </body>
     </html>
   )
 }
+
